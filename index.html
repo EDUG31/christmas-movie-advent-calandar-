@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Movie Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: url('https://www.transparenttextures.com/patterns/snow.png'), linear-gradient(135deg, #ff7b7b, #fcd1d1);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #d60000;
+            font-family: 'Cursive', sans-serif;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin-top: 20px;
+            margin: 0 auto;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+            margin: 20px 0;
+            max-width: 100%;
+            overflow-y: auto;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.4);
+            padding: 5px;
+            backdrop-filter: blur(5px);
+            border: 2px solid #fff;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5);
+            height: auto;
+        }
+
+        .calendar button {
+            background-color: #ff5656;
+            color: white;
+            font-size: 16px;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+            background-size: cover;
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+
+        .calendar button:hover {
+            transform: scale(1.1);
+            background-color: #f44545;
+            box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .calendar button:active {
+            background-color: #e43e3e;
+        }
+
+        .movie-container {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            margin-top: 20px;
+        }
+
+        .movie-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-family: 'Cursive', sans-serif;
+            color: #ffebc8;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .generate-button {
+            background-color: #28a745;
+            color: white;
+            font-size: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .generate-button:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        .generate-button:active {
+            background-color: #1e7e34;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #ffebc8;
+        }
+
+        /* Snowflakes animation */
+        .snowflakes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .snowflakes div {
+            position: absolute;
+            background-color: white;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: snowflakes 10s linear infinite;
+        }
+
+        @keyframes snowflakes {
+            0% {
+                top: -10px;
+                left: calc(100% * random());
+            }
+            100% {
+                top: 100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="snowflakes">
+        <div style="animation-duration: 15s; left: 10%; animation-delay: 0s;"></div>
+        <div style="animation-duration: 10s; left: 40%; animation-delay: 2s;"></div>
+        <div style="animation-duration: 8s; left: 60%; animation-delay: 4s;"></div>
+        <div style="animation-duration: 12s; left: 20%; animation-delay: 1s;"></div>
+        <div style="animation-duration: 16s; left: 70%; animation-delay: 5s;"></div>
+    </div>
+
+    <div class="container">
+        <h1>Christmas Movie Generator</h1>
+
+        <!-- Generate Button -->
+        <button class="generate-button" onclick="generateMovies()">Generate Movies</button>
+
+        <!-- Movie Info Display -->
+        <div class="movie-container" id="movieDisplay">
+            <div class="movie-title" id="movieTitle">Click a door to see a Christmas movie!</div>
+        </div>
+
+        <!-- Calendar (Advent-style) -->
+        <div class="calendar" id="calendar">
+            <!-- Buttons for 1-24 (Days of Advent Calendar) -->
+            <button onclick="showMovie(1)">1</button>
+            <button onclick="showMovie(2)">2</button>
+            <button onclick="showMovie(3)">3</button>
+            <button onclick="showMovie(4)">4</button>
+            <button onclick="showMovie(5)">5</button>
+            <button onclick="showMovie(6)">6</button>
+            <button onclick="showMovie(7)">7</button>
+            <button onclick="showMovie(8)">8</button>
+            <button onclick="showMovie(9)">9</button>
+            <button onclick="showMovie(10)">10</button>
+            <button onclick="showMovie(11)">11</button>
+            <button onclick="showMovie(12)">12</button>
+            <button onclick="showMovie(13)">13</button>
+            <button onclick="showMovie(14)">14</button>
+            <button onclick="showMovie(15)">15</button>
+            <button onclick="showMovie(16)">16</button>
+            <button onclick="showMovie(17)">17</button>
+            <button onclick="showMovie(18)">18</button>
+            <button onclick="showMovie(19)">19</button>
+            <button onclick="showMovie(20)">20</button>
+            <button onclick="showMovie(21)">21</button>
+            <button onclick="showMovie(22)">22</button>
+            <button onclick="showMovie(23)">23</button>
+            <button onclick="showMovie(24)">24</button>
+        </div>
+
+        <div class="footer">
+            <p>Made with ❤️ for the holidays!</p>
+        </div>
+    </div>
+
+    <script>
+        // List of Top 24 Christmas Movies
+        const movies = [
+            "Home Alone (1990)",
+            "Home Alone 2: Lost in New York (1992)",
+            "Elf (2003)",
+            "The Polar Express (2004)",
+            "The Grinch Who Stole Christmas (2000)",
+            "A Christmas Carol (2009)",
+            "Love Actually (2003)",
+            "National Lampoon’s Christmas Vacation (1989)",
+            "Miracle on 34th Street (1947)",
+            "Die Hard (1988)",
+            "The Santa Clause (1994)",
+            "The Santa Clause 2 (2002)",
+            "The Santa Clause 3: The Escape Clause (2006)",
+            "Bad Santa (2003)",
+            "Scrooged (1988)",
+            "How the Grinch Stole Christmas (2000)",
+            "Jingle All the Way (1996)",
+            "A Charlie Brown Christmas (1965)",
+            "The Nightmare Before Christmas (1993)",
+            "Home Alone 3 (1997)",
+            "Home Alone 4: Taking Back the House (2002)",
+            "The Holiday (2006)",
+            "Frozen (2013)",
+            "Arthur Christmas (2011)"
+        ];
+
+        // Shuffle and assign movies to the buttons (1-24)
+        function generateMovies() {
+            const shuffledMovies = [...movies];
+            shuffledMovies.sort(() => Math.random() - 0.5);
+
+            for (let i = 1; i <= 24; i++) {
+                const button = document.querySelector(`.calendar button:nth-child(${i})`);
+                button.setAttribute('data-movie', shuffledMovies[i - 1]);
+            }
+
+            document.getElementById("movieTitle").textContent = "Click a door to see a Christmas movie!";
+        }
+
+        function showMovie(day) {
+            const button = document.querySelector(`.calendar button:nth-child(${day})`);
+            const movie = button.getAttribute('data-movie');
+            document.getElementById("movieTitle").textContent = movie;
+        }
+    </script>
+
+</body>
+</html>
